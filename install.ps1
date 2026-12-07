@@ -70,7 +70,13 @@ function Install-SshConfig {
 # ============================================================================
 function Install-HerdrConfig {
     Write-Step "Installing Herdr configuration..."
-    & "$DotfilesDir\scripts\windows\setup-herdr.ps1"
+    # Herdr customizations live in the herdr-steward repo, cloned next to dotfiles.
+    $Deploy = Join-Path (Split-Path -Parent $DotfilesDir) "herdr-steward\scripts\deploy.ps1"
+    if (-not (Test-Path $Deploy)) {
+        Write-Host "herdr-steward is not cloned next to dotfiles, skipping: $Deploy" -ForegroundColor Yellow
+        return
+    }
+    & $Deploy
 }
 
 # ============================================================================

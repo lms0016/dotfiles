@@ -54,7 +54,7 @@ help:
 	@echo "  ai-agents    - Install AI CLI tools (Copilot, Codex, Gemini, Claude)"
 	@echo "  oh-my-zsh    - Install Oh My Zsh + Powerlevel10k"
 	@echo "  configs      - Install all configuration files"
-	@echo "  herdr        - Deploy Herdr mods and layout (macOS)"
+	@echo "  herdr        - Deploy Herdr mods and layout via herdr-steward (macOS)"
 	@echo ""
 	@echo "Linux system setup (Ubuntu):"
 	@echo "  ssh-server   - Setup SSH server (openssh-server)"
@@ -152,9 +152,13 @@ configs:
 .PHONY: herdr
 herdr:
 ifeq ($(OS_FAMILY_BASE),macos)
-	@bash scripts/macos/setup-herdr.sh
+	@if [ -f ../herdr-steward/scripts/deploy.sh ]; then \
+		bash ../herdr-steward/scripts/deploy.sh; \
+	else \
+		echo "herdr-steward is not cloned next to dotfiles, skipping"; \
+	fi
 else
-	@echo "herdr is only available on macOS (Windows: scripts/windows/setup-herdr.ps1)"
+	@echo "herdr is only available on macOS (Windows: ../herdr-steward/scripts/deploy.ps1)"
 endif
 
 # ============================================================================
